@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ----------- Global ----------- */
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* ----------- Flower ----------- */
+.flower {
+  position: fixed;
+  top: -10%;
+  width: 26px;
+  height: 26px;
+  animation: fall linear infinite;
+  opacity: 0.6;
+  filter: blur(2.2px);
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: rgba(255,182,193,0.75);
+  border-radius: 50%;
+}
+.petal:nth-child(1){top:0;left:6px;}
+.petal:nth-child(2){top:6px;left:0;}
+.petal:nth-child(3){top:6px;right:0;}
+.petal:nth-child(4){bottom:0;left:6px;}
+.center {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 8px;
+  height: 8px;
+  background: #ffe6ec;
+  border-radius: 50%;
+}
+@keyframes fall {
+  to { transform: translateY(115vh) rotate(360deg); }
+}
+
+/* ----------- Card ----------- */
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 30px 22px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  font-family: "Dancing Script", cursive;
+  font-size: 2.3rem;
+  color: #e63946;
+}
+p {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+/* Intro text fix for mobile */
+.intro-text {
+  white-space: normal;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #e63946;
+  color: white;
+}
+
+/* ----------- Popup ----------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.popup-content {
+  background: white;
+  width: 360px;
+  border-radius: 22px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+}
+.details {
+  text-align: left;
+  margin-top: 10px;
+}
+.details p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+/* Justify message text */
+#messagePopup p {
+  text-align: justify;
+  line-height: 1.5;
+}
+
+/* Arrow on the right side */
+.expand-btn {
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: #e63946;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ----------- Music Player ----------- */
+.player {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f7f7f7;
+}
+.song-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  text-align: center; /* center the song title */
+}
+.progress-container {
+  width: 100%;
+  height: 4px;
+  background: #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #e63946;
+}
+.time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+.play {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #e63946;
+}
+
+/* ----------- Mobile adjustments ----------- */
+@media (max-width: 400px) {
+  .popup-content {
+    width: 90%;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Main Card -->
+<div class="card">
+  <h1>Will you be my Valentine, Patricia?</h1>
+  <p class="intro-text">I am hoping to take you on a date this Valentine’s Day.</p>
+  <div class="buttons">
+    <button class="yesBtn">Yes 💘</button>
+    <button class="yesBtn">Yes 💕</button>
+  </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+
+    <!-- Details Pop-up -->
+    <div class="details" id="detailsPopup">
+      <h2>Your Valentine's Date 💕</h2>
+      <p><strong>Your Sweet Boy:</strong> Vinn :3</p>
+      <p><strong>Location:</strong> Alabang Town Center</p>
+      <p><strong>Time:</strong> 1:00 PM</p>
+      <div class="player">
+        <div class="song-title">happy w u</div>
+        <div class="progress-container" id="progressContainer">
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <button class="play" id="playBtn">▶</button>
+          <span id="totalTime">0:00</span>
+        </div>
+        <audio id="song">
+          <source src="Arthur Nery - Happy w u (Lyrics) ft. Jason Dhakal.mp3">
+        </audio>
+      </div>
+      <div class="expand-btn" id="toggleArrow">➜</div>
+    </div>
+
+    <!-- Message Pop-up -->
+    <div class="details" id="messagePopup" style="display:none;">
+      <p>
+        Hii, Beby Patricia !! I’ve been thinking a lot about Valentine’s Day and the fact that we’re finally going to see each other for the first time. I’m nervous, but in the best way, the kind that comes from being so excited. I keep imagining finally standing in front of you and feeling your hand in mine, and it makes my heart race.<br><br>
+        I’m so excited to spend the day with you, to laugh, talk, and just be together. No matter what we do, I know it’ll be special because it’s with you. I can’t wait to make our first memories together.<br><br>
+        <div style="text-align: right;">Always yours, Vinn</div>
+      </p>
+      <div class="expand-btn" id="toggleArrow2">➜</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ----------- Flowers -----------
+for (let i = 0; i < 18; i++) {
+  const f = document.createElement("div");
+  f.className = "flower";
+  for (let j = 0; j < 4; j++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    f.appendChild(p);
+  }
+  const c = document.createElement("div");
+  c.className = "center";
+  f.appendChild(c);
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.animationDuration = 14 + Math.random() * 16 + "s";
+  document.body.appendChild(f);
+}
+
+// ----------- Popup & Music -----------
+const popup = document.getElementById("popup");
+const song = document.getElementById("song");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const detailsPopup = document.getElementById("detailsPopup");
+const messagePopup = document.getElementById("messagePopup");
+const toggleArrow = document.getElementById("toggleArrow");
+const toggleArrow2 = document.getElementById("toggleArrow2");
+const currentTime = document.getElementById("currentTime");
+const totalTime = document.getElementById("totalTime");
+
+document.querySelectorAll(".yesBtn").forEach(btn => {
+  btn.onclick = () => {
+    popup.style.display = "flex";
+    song.currentTime = 0;
+    song.play();
+    playBtn.textContent = "⏸";
+  };
+});
+
+// Play/pause music
+playBtn.onclick = () => {
+  if (song.paused) {
+    song.play();
+    playBtn.textContent = "⏸";
+  } else {
+    song.pause();
+    playBtn.textContent = "▶";
+  }
+};
+
+// Timer & progress
+song.ontimeupdate = () => {
+  const current = Math.floor(song.currentTime);
+  const duration = Math.floor(song.duration) || 0;
+  currentTime.textContent = `${Math.floor(current/60)}:${String(current%60).padStart(2,'0')}`;
+  totalTime.textContent = `${Math.floor(duration/60)}:${String(duration%60).padStart(2,'0')}`;
+  progress.style.width = (song.currentTime / (song.duration || 1)) * 100 + "%";
+};
+
+// Toggle popups using arrow
+toggleArrow.onclick = () => {
+  detailsPopup.style.display = "none";
+  messagePopup.style.display = "block";
+};
+toggleArrow2.onclick = () => {
+  messagePopup.style.display = "none";
+  detailsPopup.style.display = "block";
+};
+</script>
+
+</body>
+</html>
